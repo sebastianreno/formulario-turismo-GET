@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Sitios Turísticos - Método GET</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #eef9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #0077b6;
+    }
+    form {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .opciones, .checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    input[type="submit"], input[type="reset"] {
+      width: 48%;
+      padding: 10px;
+      margin-top: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input[type="submit"] { background-color: #198754; color: white; }
+    input[type="reset"] { background-color: #dc3545; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Registro de Sitios Turísticos (GET)</h1>
+
+  <!-- Formulario con método GET -->
+  <form action="procesar_get.php" method="get">
+    <label for="nombre">Nombre del sitio turístico:</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="descripcion">Descripción:</label>
+    <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+
+    <label for="provincia">Provincia:</label>
+    <select id="provincia" name="provincia" required>
+      <option value="">Seleccione una provincia</option>
+      <option value="Pichincha">Pichincha</option>
+      <option value="Cotopaxi">Cotopaxi</option>
+      <option value="Tungurahua">Tungurahua</option>
+      <option value="Imbabura">Imbabura</option>
+      <option value="Loja">Loja</option>
+    </select>
+
+    <label>Tipo de turismo:</label>
+    <div class="opciones">
+      <label><input type="radio" name="tipo" value="Natural" required> Natural</label>
+      <label><input type="radio" name="tipo" value="Cultural"> Cultural</label>
+      <label><input type="radio" name="tipo" value="Aventura"> Aventura</label>
+      <label><input type="radio" name="tipo" value="Gastronómico"> Gastronómico</label>
+    </div>
+
+    <label>Servicios disponibles:</label>
+    <div class="checkboxes">
+      <label><input type="checkbox" name="servicios[]" value="Guía turística"> Guía turística</label>
+      <label><input type="checkbox" name="servicios[]" value="Hospedaje"> Hospedaje</label>
+      <label><input type="checkbox" name="servicios[]" value="Alimentación"> Alimentación</label>
+      <label><input type="checkbox" name="servicios[]" value="Transporte"> Transporte</label>
+    </div>
+
+    <label for="imagen">Imagen del sitio:</label>
+    <input type="file" id="imagen" name="imagen" accept="image/*">
+
+    <label for="correo">Correo de contacto:</label>
+    <input type="email" id="correo" name="correo" required>
+
+    <label for="fecha">Fecha de registro:</label>
+    <input type="date" id="fecha" name="fecha" required>
+
+    <div style="display:flex; justify-content:space-between;">
+      <input type="submit" value="Enviar">
+      <input type="reset" value="Limpiar">
+    </div>
+  </form>
+</body>
+</html>
